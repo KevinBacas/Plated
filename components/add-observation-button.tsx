@@ -2,10 +2,9 @@ import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, Text } from 'react-native';
 
-import { useAppTheme } from '@/components/theme-provider';
+import { AppColors as colors } from '@/constants/app-theme';
 
 export function AddObservationButton({ name, onAdd, disabled = false, label }: { name: string; onAdd: () => Promise<unknown>; disabled?: boolean; label?: string }) {
-  const { colors } = useAppTheme();
   const [status, setStatus] = useState<'idle' | 'saving' | 'saved'>('idle');
   const busy = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -35,8 +34,8 @@ export function AddObservationButton({ name, onAdd, disabled = false, label }: {
       accessibilityState={{ disabled: disabled || status === 'saving' }} disabled={disabled || status === 'saving'}
       onPress={(event) => { event.stopPropagation(); void add(); }}
       style={{ minWidth: 44, minHeight: 44, borderRadius: 14, paddingHorizontal: label ? 16 : 10, backgroundColor: status === 'saved' ? colors.accentSoft : colors.accent, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, opacity: disabled ? 0.45 : 1 }}>
-      {status === 'saving' ? <ActivityIndicator color={colors.surface} /> : <MaterialIcons name={status === 'saved' ? 'check' : 'add'} size={24} color={status === 'saved' ? colors.accent : colors.surface} />}
-      {label && <Text style={{ color: status === 'saved' ? colors.accent : colors.surface, fontWeight: '800' }}>{status === 'saved' ? 'Ajouté' : label}</Text>}
+      {status === 'saving' ? <ActivityIndicator color={colors.onAccent} /> : <MaterialIcons name={status === 'saved' ? 'check' : 'add'} size={24} color={status === 'saved' ? colors.accent : colors.onAccent} />}
+      {label && <Text style={{ color: status === 'saved' ? colors.accent : colors.onAccent, fontWeight: '800' }}>{status === 'saved' ? 'Ajouté' : label}</Text>}
     </Pressable>
   );
 }

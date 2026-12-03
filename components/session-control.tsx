@@ -2,13 +2,12 @@ import { Link } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { AppState, Pressable, Text, View } from 'react-native';
 
-import { useAppTheme } from '@/components/theme-provider';
+import { AppColors as colors } from '@/constants/app-theme';
 import { useObservations } from '@/context/observations';
 import { formatDate } from '@/lib/format';
 import { formatSessionDuration } from '@/lib/sessions';
 
 export function SessionControl({ showLink = false }: { showLink?: boolean }) {
-  const { colors } = useAppTheme();
   const { activeSession, loading, error, refresh, startSession, endSession } = useObservations();
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -64,7 +63,7 @@ export function SessionControl({ showLink = false }: { showLink?: boolean }) {
           disabled={busy || loading}
           onPress={toggle}
           style={{ backgroundColor: colors.accent, borderRadius: 12, minHeight: 46, padding: 12, alignItems: 'center', justifyContent: 'center', opacity: busy || loading ? 0.5 : 1 }}>
-          <Text style={{ color: colors.surface, fontWeight: '800', textAlign: 'center' }}>
+          <Text style={{ color: colors.onAccent, fontWeight: '800', textAlign: 'center' }}>
             {busy ? 'Enregistrement…' : activeSession ? 'Terminer la session' : 'Démarrer une session'}
           </Text>
         </Pressable>

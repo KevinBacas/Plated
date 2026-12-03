@@ -8,11 +8,36 @@ export const SESSIONS_KEY = 'plated.sessions.v1';
 type JournalStorage = Pick<Storage, 'getItem' | 'setItem'>;
 export type Journal = { observations: Observation[]; sessions: TripSession[] };
 
-function readArray<T>(storage: JournalStorage, key: string): T[] {
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
+function isDate(value: unknown): value is string {
+  return typeof value === 'string' && Number.isFinite(Date.parse(value));
+}
+
+function isObservation(value: unknown): value is Observation {
+  return isRecord(value)
+    && typeof value.id === 'string'
+    && typeof value.targetId === 'string'
+    && (value.targetType === 'department' || value.targetType === 'country')
+    && isDate(value.observedAt)
+    && (value.note === null || typeof value.note === 'string')
+    && (value.sessionId == null || typeof value.sessionId === 'string');
+}
+
+function isSession(value: unknown): value is TripSession {
+  return isRecord(value)
+    && typeof value.id === 'string'
+    && isDate(value.startedAt)
+    && (value.endedAt === null || isDate(value.endedAt));
+}
+
+function readArray<T>(storage: JournalStorage, key: string, isEntry: (value: unknown) => value is T): T[] {
   const stored = storage.getItem(key);
   if (stored === null) return [];
   const parsed: unknown = JSON.parse(stored);
-  if (!Array.isArray(parsed)) throw new Error('Le journal enregistré est illisible.');
+  if (!Array.isArray(parsed) || !parsed.every(isEntry)) throw new Error('Le journal enregistré est illisible.');
   return parsed;
 }
 
@@ -20,8 +45,8 @@ function readArray<T>(storage: JournalStorage, key: string): T[] {
 // Read before every mutation so rapid actions cannot overwrite a stale React snapshot.
 export function createJournalStore(storage: JournalStorage) {
   const read = (): Journal => ({
-    observations: readArray<Observation>(storage, OBSERVATIONS_KEY),
-    sessions: readArray<TripSession>(storage, SESSIONS_KEY),
+    observations: readArray(storage, OBSERVATIONS_KEY, isObservation),
+    sessions: readArray(storage, SESSIONS_KEY, isSession),
   });
   const makeId = () => `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 

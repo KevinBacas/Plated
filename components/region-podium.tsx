@@ -1,10 +1,9 @@
 import { Text, View } from 'react-native';
 
-import { useAppTheme } from '@/components/theme-provider';
+import { AppColors as colors } from '@/constants/app-theme';
 import type { RegionStanding } from '@/lib/sessions';
 
 export function RegionPodium({ regions }: { regions: RegionStanding[] }) {
-  const { colors } = useAppTheme();
 
   return (
     <View style={{ gap: 12 }}>
@@ -28,7 +27,7 @@ export function RegionPodium({ regions }: { regions: RegionStanding[] }) {
                   <Text style={{ color: colors.text, textAlign: 'center', fontWeight: '800', fontSize: 13 }}>{standing.region}</Text>
                   <Text style={{ color: colors.mutedText, textAlign: 'center', fontSize: 12 }}>{standing.count} vue{standing.count > 1 ? 's' : ''}</Text>
                   <View style={{ minHeight: first ? 94 : index === 1 ? 66 : 44, backgroundColor: first ? colors.accent : colors.accentSoft, borderTopLeftRadius: 12, borderTopRightRadius: 12, alignItems: 'center', justifyContent: 'center', padding: 8 }}>
-                    <Text style={{ color: first ? colors.surface : colors.accent, fontSize: first ? 32 : 25, fontWeight: '900', fontVariant: ['tabular-nums'] }}>{index + 1}</Text>
+                    <Text style={{ color: first ? colors.onAccent : colors.accent, fontSize: first ? 32 : 25, fontWeight: '900', fontVariant: ['tabular-nums'] }}>{index + 1}</Text>
                   </View>
                 </View>
               );

@@ -1,0 +1,3 @@
+# Preserve upstream skill files and their checksums verbatim.
+.agents/skills/anti-ui-slop/reference/anti-slop-craft.md whitespace=-blank-at-eof
+.agents/skills/vercel-react-best-practices/**/*.md whitespace=-blank-at-eol

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
-import { useAppTheme } from '@/components/theme-provider';
+import { AppColors as colors } from '@/constants/app-theme';
 
 const UPDATE_READY_EVENT = 'plated:update-ready';
 
@@ -10,7 +10,6 @@ type UpdateAwareWindow = Window & {
 };
 
 export function PwaUpdateBanner() {
-  const { colors } = useAppTheme();
   const [updateReady, setUpdateReady] = useState(false);
   const [isReloading, setIsReloading] = useState(false);
 
@@ -78,7 +77,7 @@ export function PwaUpdateBanner() {
             backgroundColor: colors.accentStrong,
             opacity: pressed || isReloading ? 0.72 : 1,
           })}>
-          <Text style={{ color: '#12302a', fontSize: 14, fontWeight: '800' }}>
+          <Text style={{ color: colors.text, fontSize: 14, fontWeight: '800' }}>
             {isReloading ? 'Mise à jour…' : 'Mettre à jour'}
           </Text>
         </Pressable>

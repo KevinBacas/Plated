@@ -1,6 +1,8 @@
 import { ScrollViewStyleReset } from 'expo-router/html';
 import type { PropsWithChildren } from 'react';
 
+import { AppColors } from '@/constants/app-theme';
+
 const serviceWorker = `
 if ('serviceWorker' in navigator) {
   window.__PLATED_UPDATE_READY__ = false;
@@ -40,12 +42,12 @@ if ('serviceWorker' in navigator) {
 
 export default function Root({ children }: PropsWithChildren) {
   return (
-    <html lang="fr">
+    <html lang="fr" style={{ colorScheme: 'light', backgroundColor: AppColors.background }}>
       <head>
         <meta charSet="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="theme-color" content="#0d6e63" />
+        <meta name="theme-color" content={AppColors.background} />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <link rel="manifest" href="/manifest.json" />

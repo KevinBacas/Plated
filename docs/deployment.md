@@ -48,7 +48,7 @@ curl --fail --silent --show-error -o /dev/null -w '%{http_code}\n' 'https://<pro
 curl --head --fail 'https://<production-url>/sw.js'
 ```
 
-Expect a `200` status for the pages, and check the collection, journal, settings, and PWA update flow in the browser. An HTTP response alone does not validate these interactions. Record the SHA, run, URLs, and checks performed in the release when a versioned release is requested.
+Expect a `200` status for the pages, and check the collection, sessions, journal, and PWA update flow in the browser. An HTTP response alone does not validate these interactions. Record the SHA, run, URLs, and checks performed in the release when a versioned release is requested.
 
 ## Preview deployments and recovery
 
@@ -61,6 +61,11 @@ npx --yes eas-cli@latest deploy --non-interactive
 ```
 
 Start a local session with `npx --yes eas-cli@latest login`. The `--prod` option is reserved for production; deployment without that option provides a preview URL. Initial Hosting setup may require an interactive session. See [EAS deployments and aliases](https://docs.expo.dev/eas/hosting/deployments-and-aliases/).
+
+For a temporary Vercel preview, deploy the validated branch to a preview project
+with `vercel deploy`. The repository's [Vercel configuration](../vercel.json)
+uses the same PWA build and routes plate and trip detail URLs to their exported
+page templates. Vercel previews use their own browser storage.
 
 If CI fails before publishing, fix the code through a PR or repair access according to the diagnosis. To retry a transient failure for the **same SHA**, first check that it is still the commit to deliver and that no newer deployment has replaced it, then use `gh run rerun <run-id> --failed`. The workflow does not provide a manual `workflow_dispatch` trigger.
 

@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { PlateCode } from '@/components/plate-code';
 import { RegionPodium } from '@/components/region-podium';
 import { SessionControl } from '@/components/session-control';
-import { useAppTheme } from '@/components/theme-provider';
+import { AppColors as colors } from '@/constants/app-theme';
 import { useObservations } from '@/context/observations';
 import { getTargetById } from '@/data/targets';
 import { formatDate } from '@/lib/format';
@@ -15,7 +15,6 @@ import { formatSessionDuration, summarizeSession, type TripSession } from '@/lib
 import { buildTargetProgress } from '@/lib/target-stats';
 
 function SessionCard({ session, observations }: { session: TripSession; observations: Observation[] }) {
-  const { colors } = useAppTheme();
   const [expanded, setExpanded] = useState(false);
   const summary = useMemo(() => summarizeSession(observations, session.id), [observations, session.id]);
   const plates = useMemo(() => [...buildTargetProgress(summary.observations)], [summary.observations]);
@@ -71,7 +70,6 @@ function SessionCard({ session, observations }: { session: TripSession; observat
 }
 
 export default function SessionsScreen() {
-  const { colors } = useAppTheme();
   const { sessions, observations, loading, error } = useObservations();
 
   return (

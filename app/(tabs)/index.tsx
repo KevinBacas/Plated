@@ -9,7 +9,7 @@ import { FilterChip } from '@/components/filter-chip';
 import { ObservationFeedback } from '@/components/observation-feedback';
 import { PlateCode } from '@/components/plate-code';
 import { SessionControl } from '@/components/session-control';
-import { useAppTheme } from '@/components/theme-provider';
+import { AppColors as colors } from '@/constants/app-theme';
 import { useObservations } from '@/context/observations';
 import { COUNTRIES, DEPARTMENTS, EU_COUNTRIES, type Target } from '@/data/targets';
 import { collectionTargets, groupTargets, scopeObservations, selectTargets, type CollectionCategory, type CollectionFilter } from '@/lib/collection';
@@ -17,7 +17,6 @@ import { formatDate } from '@/lib/format';
 import { buildTargetProgress } from '@/lib/target-stats';
 
 export default function CollectionScreen() {
-  const { colors } = useAppTheme();
   const { observations, activeSession, loading, error, addObservation } = useObservations();
   const scrollRef = useRef<ScrollView>(null);
   const searchRef = useRef<TextInput>(null);
@@ -77,19 +76,19 @@ export default function CollectionScreen() {
         <SessionControl showLink />
         <Link href="/quick-entry" asChild>
           <Pressable accessibilityRole="link" style={{ ...styles.quick, backgroundColor: colors.accent }}>
-            <MaterialIcons name="bolt" size={22} color={colors.surface} />
-            <Text style={{ color: colors.surface, fontWeight: '800' }}>Saisie rapide</Text>
-            <MaterialIcons name="arrow-forward" size={20} color={colors.surface} />
+            <MaterialIcons name="bolt" size={22} color={colors.onAccent} />
+            <Text style={{ color: colors.onAccent, fontWeight: '800' }}>Saisie rapide</Text>
+            <MaterialIcons name="arrow-forward" size={20} color={colors.onAccent} />
           </Pressable>
         </Link>
         <ObservationFeedback />
         {actionError && <Text accessibilityRole="alert" style={{ color: colors.danger, marginBottom: 12 }}>{actionError}</Text>}
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filterRow}>
+        <View style={styles.row}>
           <FilterChip compact active={category === 'all'} label="Tout" onPress={() => setCategory('all')} />
           <FilterChip compact active={category === 'department'} label="Départements" onPress={() => setCategory('department')} />
           <FilterChip compact active={category === 'eu'} label="Pays UE" onPress={() => setCategory('eu')} />
           <FilterChip compact active={category === 'other'} label="Pays Hors UE" onPress={() => setCategory('other')} />
-        </ScrollView>
+        </View>
         <View style={[styles.search, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           <MaterialIcons name="search" size={21} color={colors.subduedText} />
           <TextInput ref={searchRef} accessibilityLabel="Rechercher un code, pays ou département" value={query} onChangeText={setQuery} placeholder="Code ou nom de la plaque" placeholderTextColor={colors.subduedText} autoCapitalize="characters" autoCorrect={false} style={[styles.searchInput, { color: colors.text }]} />
@@ -97,11 +96,11 @@ export default function CollectionScreen() {
             <MaterialIcons name="close" size={20} color={colors.subduedText} />
           </Pressable>}
         </View>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
+        <View style={styles.row}>
           <FilterChip active={filter === 'all'} label="Tous les statuts" onPress={() => setFilter('all')} />
           <FilterChip active={filter === 'found'} label="Trouvés" onPress={() => setFilter('found')} />
           <FilterChip active={filter === 'missing'} label="À trouver" onPress={() => setFilter('missing')} />
-        </ScrollView>
+        </View>
         <Text style={{ color: colors.mutedText, fontSize: 12, marginBottom: 16 }}>{visible.length} résultat{visible.length > 1 ? 's' : ''} · {inSession ? 'Ce trajet' : 'Collection globale'}</Text>
         {grouped.map(({ name, targets }) => (
           <View key={name} style={styles.group}>
@@ -126,7 +125,7 @@ export default function CollectionScreen() {
         {!visible.length && <View style={styles.empty}><Text style={{ color: colors.text, fontWeight: '800', fontSize: 17 }}>Aucune plaque trouvée</Text><Text style={{ color: colors.mutedText, marginTop: 4 }}>Essayez un autre code, nom ou filtre.</Text></View>}
       </ScrollView>
       {showScrollTop && <Pressable accessibilityRole="button" accessibilityLabel="Remonter tout en haut" onPress={() => { scrollRef.current?.scrollTo({ y: 0, animated: false }); setShowScrollTop(false); }} style={[styles.scrollTop, { backgroundColor: colors.accent }]}>
-        <MaterialIcons name="arrow-upward" size={24} color={colors.surface} />
+        <MaterialIcons name="arrow-upward" size={24} color={colors.onAccent} />
       </Pressable>}
     </SafeAreaView>
   );
@@ -140,7 +139,6 @@ const styles = StyleSheet.create({
   title: { fontSize: 30, fontWeight: '900', marginTop: 2 },
   subtitle: { fontSize: 15, marginTop: 4, marginBottom: 14 },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, paddingVertical: 7 },
-  filterRow: { flexDirection: 'row', gap: 6, paddingVertical: 7 },
   progressGrid: { flexDirection: 'row', gap: 12, marginTop: 10, marginBottom: 18 },
   progressCard: { flex: 1, borderRadius: 18, padding: 16, borderWidth: 1 },
   progressNumber: { fontWeight: '900', fontSize: 24 },
