@@ -2,12 +2,11 @@ import { useIsFocused } from '@react-navigation/native';
 import { useRef, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
-import { useAppTheme } from '@/components/theme-provider';
+import { AppColors as colors } from '@/constants/app-theme';
 import { useObservations } from '@/context/observations';
 import { getTargetById } from '@/data/targets';
 
 export function ObservationFeedback() {
-  const { colors } = useAppTheme();
   const isFocused = useIsFocused();
   const { lastAdded, undoObservation, dismissLastAdded } = useObservations();
   const [error, setError] = useState<string | null>(null);

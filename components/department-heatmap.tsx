@@ -2,16 +2,16 @@ import { useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
-import { useAppTheme } from '@/components/theme-provider';
+import { AppColors as colors } from '@/constants/app-theme';
 import paths from '@/data/department-map.json';
 import { DEPARTMENTS, getTargetById } from '@/data/targets';
 import { heatLevel } from '@/lib/heatmap';
 import type { TargetProgress } from '@/lib/target-stats';
 
+const palette = [colors.surfaceMuted, '#F5D4AD', '#CF8B4F', colors.accent];
+
 export function DepartmentHeatmap({ progress }: { progress: Map<string, TargetProgress> }) {
-  const { colors, colorScheme } = useAppTheme();
   const [selected, setSelected] = useState<string | null>(null);
-  const palette = [colors.surfaceMuted, ...(colorScheme === 'dark' ? ['#284c43', '#3f8373', '#77dac7'] : ['#cbe8dc', '#70b69c', '#0d6e63'])];
   const department = selected ? getTargetById(`department-${selected}`) : null;
   const count = selected ? progress.get(`department-${selected}`)?.count ?? 0 : 0;
   const renderPath = (entry: { code: string; path: string }) => {

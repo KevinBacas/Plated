@@ -8,7 +8,7 @@ import { DepartmentHeatmap } from '@/components/department-heatmap';
 import { FilterChip } from '@/components/filter-chip';
 import { PlateCode } from '@/components/plate-code';
 import { RegionPodium } from '@/components/region-podium';
-import { useAppTheme } from '@/components/theme-provider';
+import { AppColors as colors } from '@/constants/app-theme';
 import { useObservations } from '@/context/observations';
 import { COUNTRIES, DEPARTMENTS, EU_COUNTRIES, getTargetById } from '@/data/targets';
 import { formatDate } from '@/lib/format';
@@ -17,7 +17,6 @@ import { buildTargetProgress } from '@/lib/target-stats';
 
 export default function SessionDetailScreen() {
   const { sessionId } = useLocalSearchParams<{ sessionId: string }>();
-  const { colors } = useAppTheme();
   const { sessions, observations, loading, error, refresh } = useObservations();
   const session = sessions.find((item) => item.id === sessionId);
   const insights = useMemo(() => session ? sessionInsights(observations, session) : null, [observations, session]);

@@ -48,7 +48,7 @@ curl --fail --silent --show-error -o /dev/null -w '%{http_code}\n' 'https://<pro
 curl --head --fail 'https://<production-url>/sw.js'
 ```
 
-Expect a `200` status for the pages, and check the collection, journal, settings, and PWA update flow in the browser. An HTTP response alone does not validate these interactions. Record the SHA, run, URLs, and checks performed in the release when a versioned release is requested.
+Expect a `200` status for the pages, and check the collection, sessions, journal, and PWA update flow in the browser. An HTTP response alone does not validate these interactions. Record the SHA, run, URLs, and checks performed in the release when a versioned release is requested.
 
 ## Preview deployments and recovery
 

@@ -2,14 +2,11 @@ import { Tabs } from 'expo-router';
 import React from 'react';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 
-import { useAppTheme } from '@/components/theme-provider';
+import { AppColors as colors } from '@/constants/app-theme';
 
 export default function TabLayout() {
-  const { colorScheme, colors } = useAppTheme();
-
   return (
     <Tabs
-      key={colorScheme}
       screenOptions={{
         tabBarActiveTintColor: colors.accent,
         tabBarInactiveTintColor: colors.subduedText,
@@ -43,13 +40,7 @@ export default function TabLayout() {
           tabBarIcon: ({ color }) => <MaterialIcons size={24} name="history" color={color} />,
         }}
       />
-      <Tabs.Screen
-        name="settings"
-        options={{
-          title: 'Options',
-          tabBarIcon: ({ color }) => <MaterialIcons size={24} name="settings" color={color} />,
-        }}
-      />
+      <Tabs.Screen name="settings" options={{ href: null }} />
     </Tabs>
   );
 }

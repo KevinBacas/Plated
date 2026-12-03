@@ -9,7 +9,7 @@ import { FilterChip } from '@/components/filter-chip';
 import { ObservationFeedback } from '@/components/observation-feedback';
 import { PlateCode } from '@/components/plate-code';
 import { SessionControl } from '@/components/session-control';
-import { useAppTheme } from '@/components/theme-provider';
+import { AppColors as colors } from '@/constants/app-theme';
 import { useObservations } from '@/context/observations';
 import { COUNTRIES, DEPARTMENTS, EU_COUNTRIES, type Target } from '@/data/targets';
 import { collectionTargets, groupTargets, scopeObservations, selectTargets, type CollectionCategory, type CollectionFilter } from '@/lib/collection';
@@ -17,7 +17,6 @@ import { formatDate } from '@/lib/format';
 import { buildTargetProgress } from '@/lib/target-stats';
 
 export default function CollectionScreen() {
-  const { colors } = useAppTheme();
   const { observations, activeSession, loading, error, addObservation } = useObservations();
   const scrollRef = useRef<ScrollView>(null);
   const searchRef = useRef<TextInput>(null);
@@ -77,9 +76,9 @@ export default function CollectionScreen() {
         <SessionControl showLink />
         <Link href="/quick-entry" asChild>
           <Pressable accessibilityRole="link" style={{ ...styles.quick, backgroundColor: colors.accent }}>
-            <MaterialIcons name="bolt" size={22} color={colors.surface} />
-            <Text style={{ color: colors.surface, fontWeight: '800' }}>Saisie rapide</Text>
-            <MaterialIcons name="arrow-forward" size={20} color={colors.surface} />
+            <MaterialIcons name="bolt" size={22} color={colors.onAccent} />
+            <Text style={{ color: colors.onAccent, fontWeight: '800' }}>Saisie rapide</Text>
+            <MaterialIcons name="arrow-forward" size={20} color={colors.onAccent} />
           </Pressable>
         </Link>
         <ObservationFeedback />
@@ -126,7 +125,7 @@ export default function CollectionScreen() {
         {!visible.length && <View style={styles.empty}><Text style={{ color: colors.text, fontWeight: '800', fontSize: 17 }}>Aucune plaque trouvée</Text><Text style={{ color: colors.mutedText, marginTop: 4 }}>Essayez un autre code, nom ou filtre.</Text></View>}
       </ScrollView>
       {showScrollTop && <Pressable accessibilityRole="button" accessibilityLabel="Remonter tout en haut" onPress={() => { scrollRef.current?.scrollTo({ y: 0, animated: false }); setShowScrollTop(false); }} style={[styles.scrollTop, { backgroundColor: colors.accent }]}>
-        <MaterialIcons name="arrow-upward" size={24} color={colors.surface} />
+        <MaterialIcons name="arrow-upward" size={24} color={colors.onAccent} />
       </Pressable>}
     </SafeAreaView>
   );

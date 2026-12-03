@@ -7,13 +7,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { FilterChip } from '@/components/filter-chip';
 import { ObservationFeedback } from '@/components/observation-feedback';
 import { PlateCode } from '@/components/plate-code';
-import { useAppTheme } from '@/components/theme-provider';
+import { AppColors as colors } from '@/constants/app-theme';
 import { useObservations } from '@/context/observations';
 import type { TargetType } from '@/data/targets';
 import { findCodeTargets } from '@/lib/collection';
 
 export default function QuickEntryScreen() {
-  const { colors } = useAppTheme();
   const { activeSession, observations, loading, error, refresh, addObservation } = useObservations();
   const [kind, setKind] = useState<TargetType>('department');
   const [code, setCode] = useState('');
@@ -57,7 +56,7 @@ export default function QuickEntryScreen() {
               : <Text accessibilityLiveRegion="polite" style={{ color: colors.mutedText, textAlign: 'center' }}>{code.trim() ? 'Code inconnu. Complétez ou corrigez le code.' : 'Tapez un code, puis validez pour ajouter.'}</Text>}
           </View>
           <Pressable accessibilityRole="button" accessibilityLabel="Valider la plaque" disabled={!target || busy || loading || !!error} onPress={() => void add()} style={{ minHeight: 56, borderRadius: 16, backgroundColor: colors.accent, alignItems: 'center', justifyContent: 'center', opacity: !target || busy || loading || error ? 0.45 : 1 }}>
-            <Text style={{ color: colors.surface, fontSize: 17, fontWeight: '800' }}>{busy ? 'Enregistrement…' : 'Ajouter l’observation'}</Text>
+            <Text style={{ color: colors.onAccent, fontSize: 17, fontWeight: '800' }}>{busy ? 'Enregistrement…' : 'Ajouter l’observation'}</Text>
           </Pressable>
           <ObservationFeedback />
           {(actionError || error) && <Text accessibilityRole="alert" style={{ color: colors.danger }}>{actionError || error}</Text>}

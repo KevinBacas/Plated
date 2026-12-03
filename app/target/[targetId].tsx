@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { useAppTheme } from '@/components/theme-provider';
+import { AppColors as colors } from '@/constants/app-theme';
 import { AddObservationButton } from '@/components/add-observation-button';
 import { DeleteObservationButton } from '@/components/delete-observation-button';
 import { ObservationFeedback } from '@/components/observation-feedback';
@@ -15,7 +15,6 @@ import { getTargetById } from '@/data/targets';
 import { formatDate } from '@/lib/format';
 
 export default function TargetScreen() {
-  const { colors } = useAppTheme();
   const { targetId } = useLocalSearchParams<{ targetId: string }>();
   const target = getTargetById(targetId);
   const { observations, sessions, loading, error, addObservation } = useObservations();

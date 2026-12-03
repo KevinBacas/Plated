@@ -4,13 +4,12 @@ import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from '
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DeleteObservationButton } from '@/components/delete-observation-button';
-import { useAppTheme } from '@/components/theme-provider';
+import { AppColors as colors } from '@/constants/app-theme';
 import { useObservations } from '@/context/observations';
 import { getTargetById } from '@/data/targets';
 import { formatDate } from '@/lib/format';
 
 export default function JournalScreen() {
-  const { colors } = useAppTheme();
   const { observations, sessions, loading, error, refresh } = useObservations();
   const sessionsById = useMemo(() => new Map(sessions.map((session) => [session.id, session])), [sessions]);
 

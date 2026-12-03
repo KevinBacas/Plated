@@ -1,14 +1,13 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { Alert, Platform, Pressable, StyleSheet } from 'react-native';
 
-import { useAppTheme } from '@/components/theme-provider';
+import { AppColors as colors } from '@/constants/app-theme';
 import { useObservations } from '@/context/observations';
 
 const TITLE = 'Supprimer l’observation ?';
 const MESSAGE = 'Cette action ne peut pas être annulée.';
 
 export function DeleteObservationButton({ id }: { id: string }) {
-  const { colors } = useAppTheme();
   const { deleteObservation } = useObservations();
 
   const remove = async () => {

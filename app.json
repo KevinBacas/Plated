@@ -7,7 +7,8 @@
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "plated",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F4F1ED",
     "newArchEnabled": true,
     "ios": {
       "bundleIdentifier": "com.kevinbacas.plated",
@@ -38,10 +39,7 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff",
-          "dark": {
-            "backgroundColor": "#000000"
-          }
+          "backgroundColor": "#F4F1ED"
         }
       ],
       "expo-sqlite"
