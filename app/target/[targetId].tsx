@@ -44,7 +44,7 @@ export default function TargetScreen() {
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top']}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Pressable accessibilityRole="button" style={styles.back} onPress={goBack}><MaterialIcons name="arrow-back" size={22} color={colors.text} /><Text style={[styles.backText, { color: colors.text }]}>Retour</Text></Pressable>
+        <Pressable accessibilityRole="button" accessibilityLabel="Retour" style={styles.back} onPress={goBack}><MaterialIcons name="arrow-back" size={22} color={colors.text} /><Text style={[styles.backText, { color: colors.text }]}>Retour</Text></Pressable>
         <View style={styles.hero}>
           <PlateCode code={target.code} type={target.type} large />
           <View style={styles.heroCopy}><Text style={[styles.title, { color: colors.text }]}>{target.flag ? `${target.flag}  ` : ''}{target.name}</Text><Text style={[styles.region, { color: colors.mutedText }]}>{target.region ?? `Code visible sur la plaque : ${target.code}`}</Text></View>

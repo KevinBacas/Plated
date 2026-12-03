@@ -31,11 +31,17 @@ export default function SessionDetailScreen() {
   }, [session]);
   const frequencies = insights?.frequencies.filter(([id]) => view === 'all' || insights.discoveries.includes(id)) ?? [];
 
+  if (loading) {
+    return <SafeAreaView style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.background }}>
+      <ActivityIndicator accessibilityLabel="Chargement du trajet" color={colors.accent} />
+    </SafeAreaView>;
+  }
+
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
       <ScrollView contentContainerStyle={{ padding: 20, gap: 18, maxWidth: 760, width: '100%', alignSelf: 'center', paddingBottom: 50 }}>
         <Pressable accessibilityRole="button" accessibilityLabel="Retour aux sessions" onPress={() => router.dismissTo('/sessions')} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44 }}><MaterialIcons name="arrow-back" size={22} color={colors.text} /><Text style={{ color: colors.text, fontWeight: '800' }}>Sessions</Text></Pressable>
-        {loading ? <ActivityIndicator color={colors.accent} /> : error ? <View><Text accessibilityRole="alert" style={{ color: colors.danger }}>{error}</Text><Pressable accessibilityRole="button" onPress={refresh} style={{ minHeight: 44 }}><Text style={{ color: colors.accent }}>Réessayer</Text></Pressable></View> : !session || !insights ? <Text style={{ color: colors.text }}>Session introuvable.</Text> : <>
+        {error ? <View><Text accessibilityRole="alert" style={{ color: colors.danger }}>{error}</Text><Pressable accessibilityRole="button" onPress={refresh} style={{ minHeight: 44 }}><Text style={{ color: colors.accent }}>Réessayer</Text></Pressable></View> : !session || !insights ? <Text style={{ color: colors.text }}>Session introuvable.</Text> : <>
           <View style={{ gap: 6 }}>
             <Text style={{ color: colors.accent, fontSize: 12, fontWeight: '900' }}>{session.endedAt ? 'TRAJET TERMINÉ' : 'SESSION EN COURS'}</Text>
             <Text style={{ color: colors.text, fontSize: 28, fontWeight: '900' }}>Le bilan du trajet</Text>
