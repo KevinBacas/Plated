@@ -84,12 +84,12 @@ export default function CollectionScreen() {
         </Link>
         <ObservationFeedback />
         {actionError && <Text accessibilityRole="alert" style={{ color: colors.danger, marginBottom: 12 }}>{actionError}</Text>}
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filterRow}>
+        <View style={styles.row}>
           <FilterChip compact active={category === 'all'} label="Tout" onPress={() => setCategory('all')} />
           <FilterChip compact active={category === 'department'} label="Départements" onPress={() => setCategory('department')} />
           <FilterChip compact active={category === 'eu'} label="Pays UE" onPress={() => setCategory('eu')} />
           <FilterChip compact active={category === 'other'} label="Pays Hors UE" onPress={() => setCategory('other')} />
-        </ScrollView>
+        </View>
         <View style={[styles.search, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           <MaterialIcons name="search" size={21} color={colors.subduedText} />
           <TextInput ref={searchRef} accessibilityLabel="Rechercher un code, pays ou département" value={query} onChangeText={setQuery} placeholder="Code ou nom de la plaque" placeholderTextColor={colors.subduedText} autoCapitalize="characters" autoCorrect={false} style={[styles.searchInput, { color: colors.text }]} />
@@ -97,11 +97,11 @@ export default function CollectionScreen() {
             <MaterialIcons name="close" size={20} color={colors.subduedText} />
           </Pressable>}
         </View>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
+        <View style={styles.row}>
           <FilterChip active={filter === 'all'} label="Tous les statuts" onPress={() => setFilter('all')} />
           <FilterChip active={filter === 'found'} label="Trouvés" onPress={() => setFilter('found')} />
           <FilterChip active={filter === 'missing'} label="À trouver" onPress={() => setFilter('missing')} />
-        </ScrollView>
+        </View>
         <Text style={{ color: colors.mutedText, fontSize: 12, marginBottom: 16 }}>{visible.length} résultat{visible.length > 1 ? 's' : ''} · {inSession ? 'Ce trajet' : 'Collection globale'}</Text>
         {grouped.map(({ name, targets }) => (
           <View key={name} style={styles.group}>
@@ -140,7 +140,6 @@ const styles = StyleSheet.create({
   title: { fontSize: 30, fontWeight: '900', marginTop: 2 },
   subtitle: { fontSize: 15, marginTop: 4, marginBottom: 14 },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, paddingVertical: 7 },
-  filterRow: { flexDirection: 'row', gap: 6, paddingVertical: 7 },
   progressGrid: { flexDirection: 'row', gap: 12, marginTop: 10, marginBottom: 18 },
   progressCard: { flex: 1, borderRadius: 18, padding: 16, borderWidth: 1 },
   progressNumber: { fontWeight: '900', fontSize: 24 },

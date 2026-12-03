@@ -113,8 +113,12 @@ test('storage write failures leave persisted observations and session state inta
 });
 
 test('unreadable saved data is never silently replaced by an empty journal', () => {
-  for (const key of [OBSERVATIONS_KEY, SESSIONS_KEY]) {
-    for (const invalid of ['{broken', '{}', 'null']) {
+  const invalidRecords = {
+    [OBSERVATIONS_KEY]: [{ id: 'legacy', targetId: 'department-75', targetType: 'department', observedAt: 'invalid', note: null }],
+    [SESSIONS_KEY]: [{ id: 'trip', startedAt: 'invalid', endedAt: null }],
+  };
+  for (const [key, records] of Object.entries(invalidRecords)) {
+    for (const invalid of ['{broken', '{}', 'null', '[null]', JSON.stringify(records)]) {
       const storage = memoryStorage();
       storage.setItem(key, invalid);
       const store = createJournalStore(storage);

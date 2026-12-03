@@ -11,4 +11,15 @@ module.exports = {
   clientsClaim: true,
   skipWaiting: true,
   navigateFallback: '/index.html',
+  navigateFallbackDenylist: [/^\/(target|session)\/[^/]+\/?(?:\?|$)/],
+  runtimeCaching: [
+    {
+      urlPattern: ({ request, url, sameOrigin }) => sameOrigin && request.mode === 'navigate' && /^\/target\/[^/]+\/?$/.test(url.pathname),
+      handler: async ({ request }) => (await caches.match('/target/[targetId].html', { ignoreSearch: true })) ?? fetch(request),
+    },
+    {
+      urlPattern: ({ request, url, sameOrigin }) => sameOrigin && request.mode === 'navigate' && /^\/session\/[^/]+\/?$/.test(url.pathname),
+      handler: async ({ request }) => (await caches.match('/session/[sessionId].html', { ignoreSearch: true })) ?? fetch(request),
+    },
+  ],
 };

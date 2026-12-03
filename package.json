@@ -1,7 +1,10 @@
 {
   "name": "plated",
   "main": "expo-router/entry",
-  "version": "1.0.2",
+  "version": "1.0.3",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "start": "expo start",
     "reset-project": "node ./scripts/reset-project.js",
